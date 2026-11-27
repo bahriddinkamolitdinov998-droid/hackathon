@@ -143,6 +143,31 @@ export default function ShipmentsPage() {
     setForm((current) => ({ ...current, [key]: value }))
   }
 
+  function exportCsv() {
+    const rows = [
+      ['ID', 'Yuk', 'Og\'irlik (kg)', 'Qayerdan', 'Qayerga', 'Mashina', 'Holat', 'Sana'],
+      ...shipments.map((shipment) => [
+        shipment.id,
+        shipment.cargo,
+        shipment.weightKg,
+        shipment.fromCity,
+        shipment.toCity,
+        shipment.vehiclePlate,
+        shipment.status,
+        shipment.createdAt,
+      ]),
+    ]
+    const escapeCell = (cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`
+    const csv = `\uFEFF${rows.map((row) => row.map(escapeCell).join(',')).join('\r\n')}`
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `yuklar-${new Date().toISOString().slice(0, 10)}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+    setNotice(`${shipments.length} ta yuk CSV faylga yuklandi`)
+  }
+
   return (
     <>
       <section className="page-head">
@@ -167,7 +192,17 @@ export default function ShipmentsPage() {
 
       <section className="panel">
         <div className="panel__head">
-          <h2>Yuk ro'yxati</h2>
+          <div className="panel__title">
+            <h2>Yuk ro'yxati</h2>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={exportCsv}
+              disabled={shipments.length === 0 || loading}
+            >
+              CSV yuklash
+            </button>
+          </div>
           <div className="filters">
             <input
               type="search"

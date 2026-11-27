@@ -8,8 +8,20 @@ function currentRoute() {
   return route === 'vehicles' ? 'vehicles' : 'shipments'
 }
 
+function initialTheme() {
+  const saved = window.localStorage.getItem('yuknazorat-theme')
+  if (saved === 'dark' || saved === 'light') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function App() {
   const [route, setRoute] = useState(currentRoute)
+  const [theme, setTheme] = useState(initialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('yuknazorat-theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const onHashChange = () => setRoute(currentRoute())
@@ -27,6 +39,15 @@ export default function App() {
         <nav className="nav" aria-label="Asosiy menyu">
           <a className={route === 'shipments' ? 'active' : ''} href="#/shipments">Yuklar</a>
           <a className={route === 'vehicles' ? 'active' : ''} href="#/vehicles">Mashinalar</a>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+            aria-label={theme === 'dark' ? 'Kunduzgi rejimga o\'tish' : 'Tun rejimga o\'tish'}
+            title={theme === 'dark' ? 'Kunduzgi rejim' : 'Tun rejimi'}
+          >
+            {theme === 'dark' ? 'Kun' : 'Tun'}
+          </button>
         </nav>
       </header>
 

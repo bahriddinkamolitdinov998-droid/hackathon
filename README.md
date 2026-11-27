@@ -6,7 +6,7 @@ Kichik logistika kompaniyalarida yuk buyurtmalari ko'pincha Excel yoki chatlarda
 
 **Kim uchun:** dispatchyerlar, logistika menejerlari va avtopark boshqaruvchilari.
 
-**Yechim:** yuklar va transport vositalari bitta tizimda bog'lanadi. Har bir yuk mashinaga biriktiriladi, uning og'irligi mashina sig'imi bilan solishtiriladi, holati (kutilmoqda / yo'lda / yetkazilgan) boshqariladi. Ro'yxat, filtr, qidiruv, statistik va mobil mos interfeys mavjud.
+**Yechim:** yuklar va transport vositalari bitta tizimda bog'lanadi. Har bir yuk mashinaga biriktiriladi, uning og'irligi mashina sig'imi bilan solishtiriladi, holati (kutilmoqda / yo'lda / yetkazilgan) boshqariladi. Ro'yxat, filtr, qidiruv, statistika, tun/kunduz rejimi, CSV eksport va mobil mos interfeys mavjud.
 
 ## Texnologiyalar
 
