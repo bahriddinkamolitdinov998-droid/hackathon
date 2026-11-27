@@ -1,0 +1,30 @@
+export const vehicleSeeds = [
+  { name: 'Mercedes Actros', plate: '01A123AA', driver: 'Aziz Karimov', capacityKg: 24000, status: 'available' },
+  { name: 'MAN TGX', plate: '30B456BB', driver: 'Rustam Allayev', capacityKg: 18000, status: 'on_trip' },
+  { name: 'Kamaz 5490', plate: '80C789CC', driver: 'Sardor Aliyev', capacityKg: 12000, status: 'available' },
+  { name: 'Volvo FH16', plate: '01D234DD', driver: 'Dilshod Rahmatov', capacityKg: 26000, status: 'available' },
+  { name: 'Scania R450', plate: '30E345EE', driver: 'Otabek Sultanov', capacityKg: 22000, status: 'on_trip' },
+  { name: 'Mercedes Arocs', plate: '80F456FF', driver: 'Jasurbek Ergashev', capacityKg: 30000, status: 'available' },
+  { name: 'Howo 371', plate: '01G567GG', driver: 'Anvarjon Qodirov', capacityKg: 15000, status: 'maintenance' },
+  { name: 'Iveco Stralis', plate: '30H678HH', driver: 'Bobur Mirzoev', capacityKg: 19000, status: 'available' },
+  { name: 'DAF XF', plate: '80J789JJ', driver: 'Tursunali Nigmatov', capacityKg: 25000, status: 'on_trip' },
+  { name: 'Renault T', plate: '01K890KK', driver: 'Farrukh Odilov', capacityKg: 17000, status: 'available' },
+  { name: 'Kamaz 65115', plate: '30L901LL', driver: 'Ilhomjon Toshev', capacityKg: 14000, status: 'available' },
+  { name: 'Hyundai HD', plate: '80M012MM', driver: 'Sherzod Qurbanov', capacityKg: 9000, status: 'maintenance' },
+  { name: 'Isuzu NPR', plate: '80N123NN', driver: 'Najmiddin Bakirov', capacityKg: 7000, status: 'available' },
+  { name: 'Ford F-MAX', plate: '01P234PP', driver: 'Zafarjon Komilov', capacityKg: 21000, status: 'available' },
+  { name: 'Freightliner Cascadia', plate: '30Q345QQ', driver: 'Ulugbek Sadikov', capacityKg: 28000, status: 'on_trip' },
+]
+
+export const shipmentSeeds = [
+  { cargo: 'Elektronika', weightKg: 8500, fromCity: 'Toshkent', toCity: 'Samarqand', plate: '01A123AA', status: 'in_transit' },
+  { cargo: 'Mebel', weightKg: 4200, fromCity: 'Toshkent', toCity: 'Buxoro', plate: '30B456BB', status: 'pending' },
+  { cargo: 'Qishloq xojaligi mahsuloti', weightKg: 11000, fromCity: 'Andijon', toCity: 'Toshkent', plate: '80C789CC', status: 'delivered' },
+  { cargo: 'Kiyim-kechak', weightKg: 3200, fromCity: 'Namangan', toCity: 'Fargona', plate: '01A123AA', status: 'pending' },
+  { cargo: 'Neft mahsuloti', weightKg: 16000, fromCity: 'Toshkent', toCity: 'Qashqadaryo', plate: '01D234DD', status: 'in_transit' },
+  { cargo: 'Avtomobil qismlari', weightKg: 9500, fromCity: 'Samarqand', toCity: 'Toshkent', plate: '30E345EE', status: 'pending' },
+  { cargo: 'Qurilish materiallari', weightKg: 18000, fromCity: 'Toshkent', toCity: 'Surxondaryo', plate: '80F456FF', status: 'in_transit' },
+  { cargo: 'Oziq-ovqat', weightKg: 5300, fromCity: 'Buxoro', toCity: 'Toshkent', plate: '30H678HH', status: 'delivered' },
+  { cargo: 'Tibbiy jihozlar', weightKg: 7400, fromCity: 'Toshkent', toCity: 'Xorazm', plate: '01K890KK', status: 'pending' },
+  { cargo: 'Maishiy texnika', weightKg: 12500, fromCity: 'Fargona', toCity: 'Toshkent', plate: '30Q345QQ', status: 'in_transit' },
+]

@@ -6,8 +6,8 @@
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:3001" },
-    { "key": "vehicleId", "value": "507f1f77bcf86cd799439011" },
-    { "key": "shipmentId", "value": "507f1f77bcf86cd799439021" }
+    { "key": "vehicleId", "value": "1" },
+    { "key": "shipmentId", "value": "1" }
   ],
   "item": [
     {

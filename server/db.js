@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
 import { fallbackDb } from './fallbackDb.js'
 import { setFallback, isFallback } from './runtime.js'
+import { shipmentSeeds, vehicleSeeds } from './seedData.js'
 import { ShipmentModel } from './model/shipmentSchema.js'
 import { VehicleModel } from './model/vehicleSchema.js'
 
@@ -8,20 +9,25 @@ let connectionPromise = null
 
 async function seedIfEmpty() {
   if (process.env.SEED_DB === 'false') return
-  if (await VehicleModel.countDocuments()) return
 
-  const [first, second, third] = await VehicleModel.create([
-    { name: 'Mercedes Actros', plate: '01A123AA', driver: 'Aziz Karimov', capacityKg: 24000, status: 'available' },
-    { name: 'MAN TGX', plate: '30B456BB', driver: 'Rustam Allayev', capacityKg: 18000, status: 'on_trip' },
-    { name: 'Kamaz 5490', plate: '80C789CC', driver: 'Sardor Aliyev', capacityKg: 12000, status: 'available' },
-  ])
+  let vehicleCount = await VehicleModel.countDocuments()
+  for (const seed of vehicleSeeds) {
+    if (vehicleCount >= vehicleSeeds.length) break
+    if (await VehicleModel.findByPlate(seed.plate)) continue
+    await VehicleModel.create(seed)
+    vehicleCount += 1
+  }
 
-  await ShipmentModel.create([
-    { cargo: 'Elektronika', weightKg: 8500, fromCity: 'Toshkent', toCity: 'Samarqand', vehicleId: first._id, status: 'in_transit' },
-    { cargo: 'Mebel', weightKg: 4200, fromCity: 'Toshkent', toCity: 'Buxoro', vehicleId: second._id, status: 'pending' },
-    { cargo: 'Qishloq xojaligi mahsuloti', weightKg: 11000, fromCity: 'Andijon', toCity: 'Toshkent', vehicleId: third._id, status: 'delivered' },
-    { cargo: 'Kiyim-kechak', weightKg: 3200, fromCity: 'Namangan', toCity: 'Fargona', vehicleId: first._id, status: 'pending' },
-  ])
+  let shipmentCount = await ShipmentModel.countDocuments()
+  for (const { plate, ...seed } of shipmentSeeds) {
+    if (shipmentCount >= shipmentSeeds.length) break
+    const vehicle = await VehicleModel.findByPlate(plate)
+    if (!vehicle) continue
+    const exists = await ShipmentModel.findAll({ q: seed.cargo, vehicleId: String(vehicle._id) })
+    if (exists.length) continue
+    await ShipmentModel.create({ ...seed, vehicleId: vehicle._id })
+    shipmentCount += 1
+  }
 }
 
 export async function connectToDB() {

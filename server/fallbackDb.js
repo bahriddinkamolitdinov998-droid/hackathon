@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { shipmentSeeds, vehicleSeeds } from './seedData.js'
 
 const dbPath = resolve(process.env.DB_PATH || './data/logistics.db')
 mkdirSync(dirname(dbPath), { recursive: true })
@@ -34,18 +35,31 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_shipments_vehicle ON shipments(vehicle_id);
 `)
 
-if (!db.prepare('SELECT id FROM vehicles LIMIT 1').get()) {
-  db.exec(`
-    INSERT INTO vehicles (name, plate, driver, capacity_kg, status) VALUES
-      ('Mercedes Actros', '01A123AA', 'Aziz Karimov', 24000, 'available'),
-      ('MAN TGX', '30B456BB', 'Rustam Allayev', 18000, 'on_trip'),
-      ('Kamaz 5490', '80C789CC', 'Sardor Aliyev', 12000, 'available');
-    INSERT INTO shipments (cargo, weight_kg, from_city, to_city, vehicle_id, status) VALUES
-      ('Elektronika', 8500, 'Toshkent', 'Samarqand', 1, 'in_transit'),
-      ('Mebel', 4200, 'Toshkent', 'Buxoro', 2, 'pending'),
-      ('Qishloq xojaligi mahsuloti', 11000, 'Andijon', 'Toshkent', 3, 'delivered'),
-      ('Kiyim-kechak', 3200, 'Namangan', 'Fargona', 1, 'pending');
-  `)
+function idByPlate(plate) {
+  return db.prepare('SELECT id FROM vehicles WHERE plate = ?').get(plate)?.id
+}
+
+if (process.env.SEED_DB !== 'false') {
+  for (const vehicle of vehicleSeeds) {
+    if (db.prepare('SELECT COUNT(*) AS count FROM vehicles').get().count >= vehicleSeeds.length) break
+    if (idByPlate(vehicle.plate)) continue
+    db.prepare(`
+      INSERT INTO vehicles (name, plate, driver, capacity_kg, status) VALUES (?, ?, ?, ?, ?)
+    `).run(vehicle.name, vehicle.plate, vehicle.driver, vehicle.capacityKg, vehicle.status)
+  }
+
+  for (const shipment of shipmentSeeds) {
+    if (db.prepare('SELECT COUNT(*) AS count FROM shipments').get().count >= shipmentSeeds.length) break
+    const vehicleId = idByPlate(shipment.plate)
+    if (!vehicleId) continue
+    const exists = db.prepare('SELECT id FROM shipments WHERE cargo = ? AND vehicle_id = ?')
+      .get(shipment.cargo, vehicleId)
+    if (exists) continue
+    db.prepare(`
+      INSERT INTO shipments (cargo, weight_kg, from_city, to_city, vehicle_id, status)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(shipment.cargo, shipment.weightKg, shipment.fromCity, shipment.toCity, vehicleId, shipment.status)
+  }
 }
 
 function close() {

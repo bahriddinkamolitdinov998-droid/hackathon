@@ -132,7 +132,7 @@ SEED_DB=true
 CORS_ORIGIN=*
 ```
 
-`SEED_DB=false` qilib qo'ysangiz namuna ma'lumotlari qo'shilmaydi. `CORS_ORIGIN` vergul bilan ajratilgan manzillar ro'yxati yoki `*`.
+Boshlang'ich namuna: 15 ta mashina va 10 ta yuk. `SEED_DB=false` qilib qo'ysangiz namuna ma'lumotlari qo'shilmaydi. `CORS_ORIGIN` vergul bilan ajratilgan manzillar ro'yxati yoki `*`.
 
 Agar `MONGO_URL` ga ulanib bo'lmasa (masalan, Atlas IP ruxsat bermasa), server avtomatik ravishda mahalliy SQLite fayliga (`data/logistics.db`) o'tadi va API `503` qaytarmay ishlaydi. Konsolda `MongoDB unavailable, local DB is used` xabari chiqadi.
 
