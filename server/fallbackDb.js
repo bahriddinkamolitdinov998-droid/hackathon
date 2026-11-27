@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { shipmentSeeds, vehicleSeeds } from './seedData.js'
 
-const dbPath = resolve(process.env.DB_PATH || './data/logistics.db')
+const dbPath = resolve(process.env.DB_PATH || (process.env.VERCEL ? '/tmp/logistics.db' : './data/logistics.db'))
 mkdirSync(dirname(dbPath), { recursive: true })
 
 const db = new DatabaseSync(dbPath)
