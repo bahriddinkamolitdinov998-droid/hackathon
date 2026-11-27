@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "YukNazorat API",
+    "description": "Transport va logistika REST API. Swagger spec: {{baseUrl}}/api-docs/swagger.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" },
+    { "key": "vehicleId", "value": "507f1f77bcf86cd799439011" },
+    { "key": "shipmentId", "value": "507f1f77bcf86cd799439021" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/stats"
+      }
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Get vehicles",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicles?status=available" }
+        },
+        {
+          "name": "Add vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mercedes Actros\",\n  \"plate\": \"01A123AA\",\n  \"driver\": \"Aziz Karimov\",\n  \"capacityKg\": 24000,\n  \"status\": \"available\"\n}"
+            },
+            "url": "{{baseUrl}}/api/vehicles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "item": [
+        {
+          "name": "Get shipments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/shipments?status=pending&q=Toshkent" }
+        },
+        {
+          "name": "Add shipment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cargo\": \"Elektronika\",\n  \"weightKg\": 8500,\n  \"fromCity\": \"Toshkent\",\n  \"toCity\": \"Samarqand\",\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"status\": \"pending\"\n}"
+            },
+            "url": "{{baseUrl}}/api/shipments"
+          }
+        },
+        {
+          "name": "Update status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"delivered\"\n}" },
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}"
+          }
+        },
+        {
+          "name": "Delete shipment",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/shipments/{{shipmentId}}" }
+        }
+      ]
+    }
+  ]
+}
