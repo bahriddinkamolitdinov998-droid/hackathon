@@ -558,17 +558,44 @@ select:focus {
 
 @media (max-width: 760px) {
   .header {
-    flex-wrap: wrap;
-    padding: 12px 16px;
+    position: static;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 17px;
   }
 
   .nav {
-    width: 100%;
+    width: auto;
+    gap: 2px;
+    padding: 3px;
+    overflow-x: auto;
   }
 
   .nav a {
-    flex: 1;
-    text-align: center;
+    padding: 7px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .theme-toggle {
+    padding: 7px 9px;
+    font-size: 12px;
   }
 
   .page-head {
@@ -614,6 +641,10 @@ select:focus {
 }
 
 @media (max-width: 400px) {
+  .brand > span:last-child {
+    display: none;
+  }
+
   .stats {
     grid-template-columns: 1fr;
   }
