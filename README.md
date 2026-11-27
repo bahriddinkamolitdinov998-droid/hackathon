@@ -134,6 +134,8 @@ CORS_ORIGIN=*
 
 `SEED_DB=false` qilib qo'ysangiz namuna ma'lumotlari qo'shilmaydi. `CORS_ORIGIN` vergul bilan ajratilgan manzillar ro'yxati yoki `*`.
 
+Agar `MONGO_URL` ga ulanib bo'lmasa (masalan, Atlas IP ruxsat bermasa), server avtomatik ravishda mahalliy SQLite fayliga (`data/logistics.db`) o'tadi va API `503` qaytarmay ishlaydi. Konsolda `MongoDB unavailable, local DB is used` xabari chiqadi.
+
 ## Deploy
 
 **Vercel:** `vercel.json` va `api/index.js` qo'shilgan. Vercel `npm run build` bilan frontendni yig'adi, `/api/*` so'rovlarini Express funksiyasiga yuboradi. Platforma Environment Variables qismiga `MONGO_URL` va `CORS_ORIGIN` (Vercel domeni) qo'shish kerak; `.env` deployga kirmaydi.

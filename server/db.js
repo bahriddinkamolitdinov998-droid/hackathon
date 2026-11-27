@@ -1,4 +1,6 @@
 import mongoose from 'mongoose'
+import { fallbackDb } from './fallbackDb.js'
+import { setFallback, isFallback } from './runtime.js'
 import { ShipmentModel } from './model/shipmentSchema.js'
 import { VehicleModel } from './model/vehicleSchema.js'
 
@@ -23,31 +25,35 @@ async function seedIfEmpty() {
 }
 
 export async function connectToDB() {
+  if (isFallback()) return null
   if (mongoose.connection.readyState === 1) return mongoose.connection
-  if (!process.env.MONGO_URL) throw new Error('MONGO_URL not configured')
+  if (!process.env.MONGO_URL) {
+    setFallback(true)
+    return null
+  }
 
   if (!connectionPromise) {
     connectionPromise = mongoose
-      .connect(process.env.MONGO_URL, { serverSelectionTimeoutMS: 8000 })
+      .connect(process.env.MONGO_URL, { serverSelectionTimeoutMS: 3000 })
       .then(async () => {
         await seedIfEmpty()
         return mongoose.connection
       })
-      .catch((error) => {
+      .catch(() => {
         connectionPromise = null
-        throw error
+        setFallback(true)
+        console.warn('MongoDB unavailable, local DB is used')
+        return null
       })
   }
   return connectionPromise
 }
 
 export async function requireDb(req, res, next) {
-  if (process.env.NODE_ENV === 'test') return next()
-  try {
-    await connectToDB()
-    next()
-  } catch {
-    console.error('MongoDB connection error')
-    res.status(503).json({ error: 'Ma\'lumotlar bazasiga ulanib bo\'lmadi' })
-  }
+  void res
+  await connectToDB()
+  next()
 }
+
+export { fallbackDb }
+

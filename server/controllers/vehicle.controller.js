@@ -5,7 +5,9 @@ import { Vehicle } from '../model/vehicleSchema.js'
 
 function parseId(value, label) {
   const id = String(value)
-  if (!Types.ObjectId.isValid(id)) throw new HttpError(400, `${label} noto'g'ri`)
+  if (!/^\d+$/.test(id) && !Types.ObjectId.isValid(id)) {
+    throw new HttpError(400, `${label} noto'g'ri`)
+  }
   return id
 }
 

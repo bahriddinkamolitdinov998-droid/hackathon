@@ -13,7 +13,7 @@ const messages = {
 }
 
 const statuses = ['pending', 'in_transit', 'delivered']
-const objectId = /^[a-f\d]{24}$/i
+const objectId = /^(?:[a-f\d]{24}|\d+)$/i
 
 export const addShipmentValidationSchema = Joi.object({
   cargo: Joi.string().trim().min(2).max(120).required().label('Yuk nomi'),

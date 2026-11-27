@@ -1,4 +1,6 @@
 import mongoose from 'mongoose'
+import { fallbackDb } from '../fallbackDb.js'
+import { isFallback } from '../runtime.js'
 import { ShipmentModel } from './shipmentSchema.js'
 
 const { Schema, Types, model } = mongoose
@@ -94,4 +96,11 @@ export const Vehicle = {
     const result = await VehicleModel.deleteOne({ _id: toObjectId(id) })
     return result.deletedCount > 0
   },
+}
+
+for (const key of Object.keys(Vehicle)) {
+  const mongoMethod = Vehicle[key]
+  Vehicle[key] = (...args) => isFallback()
+    ? fallbackDb.Vehicle[key](...args)
+    : mongoMethod.apply(Vehicle, args)
 }

@@ -1,4 +1,6 @@
 import mongoose from 'mongoose'
+import { fallbackDb } from '../fallbackDb.js'
+import { isFallback } from '../runtime.js'
 
 const { Schema, Types, model } = mongoose
 
@@ -118,4 +120,11 @@ export const Shipment = {
       active_weight: activeRows.reduce((sum, row) => sum + row.weightKg, 0),
     }
   },
+}
+
+for (const key of Object.keys(Shipment)) {
+  const mongoMethod = Shipment[key]
+  Shipment[key] = (...args) => isFallback()
+    ? fallbackDb.Shipment[key](...args)
+    : mongoMethod.apply(Shipment, args)
 }
