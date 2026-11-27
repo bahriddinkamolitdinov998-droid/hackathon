@@ -1,5 +1,11 @@
 # YukNazorat — transport va logistika boshqaruv tizimi
 
+## Havolalar
+
+- GitHub repository: https://github.com/bahriddinkamolitdinov998-droid/hackathon
+- Deploy qilingan ilova: https://hackathon-nine-smoky.vercel.app
+- Swagger hujjatlari: https://hackathon-nine-smoky.vercel.app/api-docs
+
 ## Muammo, kim uchun va yechim
 
 Kichik logistika kompaniyalarida yuk buyurtmalari ko'pincha Excel yoki chatlarda yuritiladi. Natijada qaysi yuk qaysi mashinaga biriktirilgani, mashina sig'imi yetarlimi va yetkazib berish holati noma'lum bo'lib qoladi.
